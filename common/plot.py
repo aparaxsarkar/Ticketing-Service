@@ -55,7 +55,7 @@ def write(res, fig, summary, tables):
     for title, header, rows in tables:
         md += [f"### {title}", "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
         md += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows] + [""]
-    (fig / "tables.md").write_text("\n".join(md))
+    (fig / "tables.md").write_text("\n".join(md), encoding="utf-8")
     summary_tables = [dict(title=t, header=h, rows=[[str(c) for c in r] for r in rows]) for t, h, rows in tables]
     (fig / "tables.json").write_text(json.dumps(summary_tables))
     print(f"wrote {fig}")

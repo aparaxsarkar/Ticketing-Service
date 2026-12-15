@@ -28,13 +28,41 @@ python3 e3-retry-storm/analyze.py   # graphs for one experiment
 ```
 Finished runs are skipped, so an interrupted run resumes where it stopped.
 
-## Second-machine run (Kudzi)
-```
-git pull
-python3 e1-scaling/run.py --machine kudzi && python3 e4-capacity-model/run.py --machine kudzi
-git add e1-scaling/results e4-capacity-model/results && git commit -m "Second-machine results" && git push
-```
-About 2 hours. Keep the laptop plugged in and awake, and close heavy apps.
+## Second-machine run on Windows (Kudzi)
+Runs the whole study. About 25 minutes for the check, then about 11 hours unattended.
+
+1. Install Docker Desktop, Git and Python 3.9+. Start Docker Desktop.
+2. In PowerShell, run `docker info --format "{{.NCPU}} CPUs, {{.MemTotal}} bytes"`.
+   You need at least 8 CPUs and about 8 GB (8000000000 bytes). If it shows less, create
+   `%UserProfile%\.wslconfig` containing the three lines below, run `wsl --shutdown`, and restart Docker.
+   ```
+   [wsl2]
+   processors=8
+   memory=8GB
+   ```
+3. Plug in. Settings > System > Power: set sleep when plugged in to **Never**, and pause Windows Update.
+   Close heavy apps.
+4. In PowerShell:
+   ```
+   cd $HOME
+   git clone https://github.com/aparaxsarkar/Ticketing-Service
+   cd Ticketing-Service
+   python run_all.py --smoke
+   ```
+   It must end with `ALL DONE, incomplete: none`. If it does not, send the screen output.
+5. Start the full run and leave it:
+   ```
+   python run_all.py --machine kudzi
+   ```
+   If it is interrupted, run the same command again; finished runs are skipped.
+6. When it ends (or if asked to stop early), zip each results folder:
+   ```
+   Compress-Archive -Path e1-scaling\results\kudzi -DestinationPath e1-kudzi.zip -Force
+   Compress-Archive -Path e2-failover\results\kudzi -DestinationPath e2-kudzi.zip -Force
+   Compress-Archive -Path e3-retry-storm\results\kudzi -DestinationPath e3-kudzi.zip -Force
+   Compress-Archive -Path e4-capacity-model\results\kudzi -DestinationPath e4-kudzi.zip -Force
+   ```
+   Send the four zip files on WhatsApp (attach as documents).
 
 ## Design choices that affect the numbers
 - Each booking costs **8 ms of replica CPU** and holds the store lock for **3.3 ms**. Both are

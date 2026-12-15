@@ -11,7 +11,7 @@ K6_IMAGE = "grafana/k6:2.4.0"
 
 # ---------------------------------------------------------------- docker
 def sh(*args, check=True, timeout=120, **kw):
-    r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, **kw)
+    r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, **kw)
     if check and r.returncode:
         raise RuntimeError(f"{' '.join(args)}\n{r.stderr[-2000:]}")
     return r
@@ -197,8 +197,9 @@ def k6(cpus, env, mid=None, mid_at=None, on_user=None):
     for k, v in env.items():
         cmd += ["-e", f"{k}={v}"]
     cmd += [K6_IMAGE, "run", "--quiet", "--log-format", "raw", "--no-usage-report", "-"]
-    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    p.stdin.write((COMMON / "load" / "test.js").read_text())
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         encoding="utf-8", errors="replace")
+    p.stdin.write((COMMON / "load" / "test.js").read_text(encoding="utf-8"))
     p.stdin.close()
     users, dropped, other, started, errors = [], 0, [], threading.Event(), []
 
