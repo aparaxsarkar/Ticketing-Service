@@ -5,5 +5,5 @@ __pycache__/
 .DS_Store
 .venv/
 deliverables/
-results/smoke/
-figures/smoke/
+**/results/smoke/
+**/figures/smoke/
