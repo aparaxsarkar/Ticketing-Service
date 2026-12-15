@@ -22,6 +22,9 @@ for key, scale, ylabel, title, name, logy in [
     fig, ax = plt.subplots(figsize=(9, 5))
     for i, n in enumerate(NS):
         x, y, e = series(n, key, scale)
+        if logy:  # on a log axis a symmetric bar can cross zero: stop it at the smallest run
+            low = [min(d[key] for d in opened if d["n"] == n and d["rate"] == q) for q in x]
+            e = [[max(0, min(c, m - lo)) for c, m, lo in zip(e, y, low)], e]
         ax.errorbar(x, y, yerr=e, color=COLORS[i], marker=MARKERS[i], capsize=3, label=f"{n} replica{'s' if n > 1 else ''}")
     if key == "goodput":
         ax.plot(rates, rates, "--", color="#94a3b8", lw=1, label="offered load")

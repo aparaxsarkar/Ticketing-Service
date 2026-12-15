@@ -10,7 +10,8 @@ MODES = ["nginx-none", "nginx-passive", "haproxy-none", "haproxy-active"]
 LABEL = {"nginx-none": "nginx, no checks", "nginx-passive": "nginx, passive checks",
          "haproxy-none": "HAProxy, no checks", "haproxy-active": "HAProxy, active checks"}
 data = runs(res)
-fig, axes = plt.subplots(4, 1, figsize=(9, 9), sharex=True, sharey=True)
+fig, axes = plt.subplots(2, 2, figsize=(12.5, 5.8), sharex=True, sharey=True)
+axes = axes.flatten()
 rows, summary = [], {}
 for i, m in enumerate(MODES):
     ds = [d for d in data if d["mode"] == m]
@@ -31,7 +32,8 @@ for i, m in enumerate(MODES):
     rows.append([LABEL[m], f"{failed[0]:.0f} ± {failed[1]:.0f}", recovery, f"{mean_ci(errwin)[0]:.1f}",
                  f"{mean_ci([d['error_rate'] * 100 for d in ds])[0]:.1f}%", len(ds)])
     summary[m] = dict(label=LABEL[m], failed=failed, recovery=recovery, error_seconds=mean_ci(errwin))
-axes[-1].set_xlabel("seconds (dashed line: one of 4 replicas is killed)")
+for a in axes[2:]:
+    a.set_xlabel("seconds (dashed line: a replica is killed)")
 fig.supylabel("failed users per second")
 fig.suptitle("What users see when a server dies", fontweight="bold")
 save(fig, out / "failover_timeline.png")
@@ -43,4 +45,4 @@ for i, v in enumerate(vals):
 ax.set(ylabel="users who failed after the kill", title="Health checks decide the damage")
 save(fig, out / "failover_failed.png")
 write(res, out, dict(machine=machine, runs=len(data), modes=summary), [
-    ("Killing 1 of 4 replicas at 120 users/s", ["Setup", "Failed users (95% CI)", "Last error, s after kill", "Seconds with errors", "Error rate", "Runs"], rows)])
+    ("Killing 1 of 4 replicas at 120 users/s", ["Setup", "Failed users (95% CI)", "Last error, s after kill (30 s window)", "Seconds with errors", "Error rate", "Runs"], rows)])

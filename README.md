@@ -13,10 +13,10 @@ inventory in Redis. k6 sends users at a fixed arrival rate. Everything runs in D
 ## Experiments
 | Folder | Question | Owner |
 |---|---|---|
-| `e1-scaling/` | How many servers are enough? | Kudzi |
 | `e2-failover/` | What happens to users when a server dies? | Aparajita |
 | `e3-retry-storm/` | Do retries help recovery or prevent it? | Aparajita |
-| `e4-capacity-model/` | Can we predict capacity before measuring it? | Kudzi |
+| `e1-scaling/` | How many servers are enough? | Kudzi |
+| `e4-capacity-model/` | Can a model fitted on small sizes estimate a size left out? | Kudzi |
 
 Each folder has `run.py` (measure) and `analyze.py` (graphs and tables).
 `common/` holds the service, load script and shared harness. `demo/` is the live demo.
@@ -27,6 +27,16 @@ python3 run_all.py                  # the full study, ~10 hours
 python3 e3-retry-storm/analyze.py   # graphs for one experiment
 ```
 Finished runs are skipped, so an interrupted run resumes where it stopped.
+
+## Results (one Apple M5 laptop, 5 repeats per setting, 750 runs)
+Raw per-run data is in `*/results/machine1/`; graphs and tables are in `*/figures/machine1/`.
+
+| Experiment | Finding |
+|---|---|
+| E1 scaling | 1, 2, 4 servers: 60, 120, 240 bookings/s (near-perfect scaling). 6 and 8 servers: 253 and 258, where the shared store is the limit. Past capacity, throughput collapses: 1 server offered 75/s (capacity 60) completes 7/s. |
+| E4 capacity model | 6 servers measured 253/s. Models fitted on 1, 2, 4, 8 servers estimate 6 (held out): USL 239 (-5%), design bound 303 (+20%), measured-ceiling bound 258 (+2%). |
+| E2 failover | Killing 1 of 4 servers at 120 users/s: 896 users failed with no checks, 77 with active checks, 3 with passive checks (which keep re-probing the dead server every 10 s). |
+| E3 retry storms | With 2 or more retries per user, only 2 of 60 runs recovered after a crowd of 2 s or more. Backoff with jitter: 3 of 60. Circuit breaker: 75 of 75. The rule "normal load x (1 + retries) vs capacity" matched 28 of 30 conditions. |
 
 ## Second-machine run on Windows (Kudzi)
 Runs the whole study. About 25 minutes for the check, then about 11 hours unattended.

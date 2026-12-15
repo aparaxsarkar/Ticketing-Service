@@ -100,7 +100,8 @@ def avg_line(ds, fn):
 
 longT = max(Ts)
 picks = [("immediate", 0, "no retries"), ("immediate", 3, "3 immediate retries"), ("backoff", 3, "3 retries, backoff"), ("breaker", 3, "3 retries, circuit breaker")]
-fig, axes = plt.subplots(len(picks), 1, figsize=(9, 10), sharex=True, sharey=True)
+fig, axes = plt.subplots(2, 2, figsize=(13, 6.2), sharex=True, sharey=True)
+axes = axes.flatten()
 for ax, (pol, k, label) in zip(axes, picks):
     ds = [d for d in A if d["policy"] == pol and d["retries"] == k and d["burst_s"] == longT]
     if not ds:
@@ -113,7 +114,8 @@ for ax, (pol, k, label) in zip(axes, picks):
     ax.axvspan(ds[0]["burst_at"], ds[0]["burst_at"] + longT, color="#94a3b8", alpha=0.3, label="flash crowd")
     ax.set_title(label, loc="left")
 axes[0].legend(ncol=2, fontsize=11)
-axes[-1].set_xlabel("time users arrived (s)")
+for a in axes[2:]:
+    a.set_xlabel("time users arrived (s)")
 fig.supylabel("per second")
 save(fig, out / "timelines.png")
 

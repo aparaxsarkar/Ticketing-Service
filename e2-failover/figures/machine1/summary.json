@@ -1,0 +1,54 @@
+{
+  "machine": "machine1",
+  "runs": 20,
+  "modes": {
+    "nginx-none": {
+      "label": "nginx, no checks",
+      "failed": [
+        896.2,
+        1.0401807535231555
+      ],
+      "recovery": "never (in 30 s)",
+      "error_seconds": [
+        29,
+        0.0
+      ]
+    },
+    "nginx-passive": {
+      "label": "nginx, passive checks",
+      "failed": [
+        3,
+        0.0
+      ],
+      "recovery": "22.0 \u00b1 0.0",
+      "error_seconds": [
+        3,
+        0.0
+      ]
+    },
+    "haproxy-none": {
+      "label": "HAProxy, no checks",
+      "failed": [
+        896,
+        2.32591487376473
+      ],
+      "recovery": "never (in 30 s)",
+      "error_seconds": [
+        29,
+        0.0
+      ]
+    },
+    "haproxy-active": {
+      "label": "HAProxy, active checks",
+      "failed": [
+        77,
+        6.460136221473971
+      ],
+      "recovery": "3.0 \u00b1 0.0",
+      "error_seconds": [
+        3,
+        0.0
+      ]
+    }
+  }
+}

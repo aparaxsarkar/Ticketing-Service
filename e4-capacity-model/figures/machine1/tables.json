@@ -1,0 +1,1 @@
+[{"title": "Capacity of 6 replicas", "header": ["Model", "Estimate/s", "Measured/s", "Error"], "rows": [["Universal Scalability Law (fitted)", "239", "253 \u00b1 8.3", "-5.4%"], ["Bottleneck bound, design ceiling (1/lock time)", "303", "253 \u00b1 8.3", "+19.8%"], ["Bottleneck bound, measured ceiling", "258", "253 \u00b1 8.3", "+1.8%"]]}]
