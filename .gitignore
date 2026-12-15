@@ -1,0 +1,9 @@
+__pycache__/
+*.log
+*.tmp
+.compose.yml
+.DS_Store
+.venv/
+deliverables/
+results/smoke/
+figures/smoke/
