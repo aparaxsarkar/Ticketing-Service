@@ -4,6 +4,7 @@ __pycache__/
 .compose.yml
 .DS_Store
 .venv/
-deliverables/
+deliverables/build/
+~$*
 **/results/smoke/
 **/figures/smoke/
