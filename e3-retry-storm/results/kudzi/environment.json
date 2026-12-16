@@ -1,0 +1,15 @@
+{
+  "host": "Windows-11-10.0.26300-SP0",
+  "docker": "8 CPUs, 8328019968 bytes, 29.8.0, x86_64",
+  "cpusets": {
+    "redis": "0",
+    "lb": "1",
+    "app": "2-5",
+    "k6": "6-7"
+  },
+  "replica_cpus": 0.5,
+  "cpu_ms": 8,
+  "lock_ms": 3.3,
+  "reps": 5,
+  "k6": "grafana/k6:2.4.0"
+}

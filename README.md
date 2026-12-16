@@ -38,6 +38,9 @@ Raw per-run data is in `*/results/machine1/`; graphs and tables are in `*/figure
 | E2 failover | Killing 1 of 4 servers at 120 users/s: 896 users failed with no checks, 77 with active checks, 3 with passive checks (which keep re-probing the dead server every 10 s). |
 | E3 retry storms | With 2 or more retries per user, only 2 of 60 runs recovered after a crowd of 2 s or more. Backoff with jitter: 3 of 60. Circuit breaker: 75 of 75. The rule "normal load x (1 + retries) vs capacity" matched 28 of 30 conditions. |
 
+**Second machine.** All four experiments were repeated on a Windows 11 laptop (results in each folder under `results/kudzi/`).
+Capacity with 1, 2, 4 and 8 servers was 57, 110, 224 and 272 bookings/s. The failover and retry conclusions matched.
+
 ## Second-machine run on Windows (Kudzi)
 Runs the whole study. About 25 minutes for the check, then about 11 hours unattended.
 

@@ -1,0 +1,54 @@
+{
+  "machine": "kudzi",
+  "runs": 20,
+  "modes": {
+    "nginx-none": {
+      "label": "nginx, no checks",
+      "failed": [
+        868.4,
+        5.871001958780118
+      ],
+      "recovery": "never (in 30 s)",
+      "error_seconds": [
+        25.2,
+        1.0401807535231555
+      ]
+    },
+    "nginx-passive": {
+      "label": "nginx, passive checks",
+      "failed": [
+        2.6,
+        0.6809581484937234
+      ],
+      "recovery": "never (in 30 s)",
+      "error_seconds": [
+        2.6,
+        0.6809581484937234
+      ]
+    },
+    "haproxy-none": {
+      "label": "HAProxy, no checks",
+      "failed": [
+        866.8,
+        6.602134200393081
+      ],
+      "recovery": "never (in 30 s)",
+      "error_seconds": [
+        25.2,
+        1.0401807535231555
+      ]
+    },
+    "haproxy-active": {
+      "label": "HAProxy, active checks",
+      "failed": [
+        77.2,
+        8.93933196609232
+      ],
+      "recovery": "3.2 \u00b1 1.4",
+      "error_seconds": [
+        3,
+        0.0
+      ]
+    }
+  }
+}
