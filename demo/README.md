@@ -1,7 +1,7 @@
 # Live demo
 
 A web page that runs the real ticket service and shows, second by second, who gets a ticket and who fails.
-It is slide 22 of the presentation (about 3 minutes). Backup screenshots are on slide 28.
+It is slide 25 of the presentation (about 3 minutes). Backup screenshots are on slide 31.
 
 ## Run it on Windows (PowerShell)
 
@@ -51,7 +51,7 @@ so do not promise a result.
 - **"Address already in use":** another copy of the demo is still open. Close that window and start again.
 - **A button does nothing:** a step is still running. Wait for it to finish.
 - **Containers left running afterwards:** in the `ticket-demo` folder run `docker compose -f .compose.yml down`.
-- **Still failing during the talk:** show the screenshots on slide 28, or your recording.
+- **Still failing during the talk:** show the screenshots on slide 31, or your recording.
 
 The demo has been tested on macOS. The experiments ran on Windows, but the demo page itself has not been tried
 there yet, so do the practice run early.
