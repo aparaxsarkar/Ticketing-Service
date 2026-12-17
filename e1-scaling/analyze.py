@@ -54,6 +54,47 @@ for i, n in enumerate(NS):
 ax.set(xlabel="replicas", ylabel="share of each replica's CPU limit in use (%)", title="At 8 replicas, servers sit waiting on the shared store", ylim=(0, 112))
 save(fig, out / "replica_cpu.png")
 
+# Second by second: tickets sold per second, with one server just under and just over its capacity
+import gzip
+from collections import Counter
+
+
+def sold_per_second(rate, seconds=18):
+    out = []
+    for d in [d for d in opened if d["n"] == 1 and d["rate"] == rate]:
+        c = Counter()
+        with gzip.open(res / f"{d['id']}.users.gz", "rt") as f:
+            for line in f:
+                a, ms, ok, _ = line.strip().split(",")
+                if int(ok):
+                    c[int(float(a) + float(ms) / 1000)] += 1
+        out.append([c[t] for t in range(seconds)])
+    return out
+
+
+if all(sold_per_second(q) for q in (50, 75)):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True)
+    for ax, q, title in ((axes[0], 50, "50 users arrive each second (capacity is 60)"),
+                         (axes[1], 75, "75 users arrive each second (25% over capacity)")):
+        runs_q = sold_per_second(q)
+        ts = list(range(len(runs_q[0])))
+        mean = [sum(r[t] for r in runs_q) / len(runs_q) for t in ts]
+        ax.fill_between(ts, [min(r[t] for r in runs_q) for t in ts], [max(r[t] for r in runs_q) for t in ts],
+                        color=COLORS[0], alpha=0.18, lw=0)
+        ax.plot(ts, mean, color=COLORS[0], lw=2.2, marker="o", ms=4)
+        ax.axhline(q, color="#64748b", ls="--", lw=1.2)
+        ax.axhline(60, color=COLORS[3], ls=":", lw=1.5)
+        ax.text(ts[-1], q + 1.5 if q > 60 else q - 2, f"arrivals: {q}/s", ha="right", va="bottom" if q > 60 else "top", fontsize=9, color="#334155")
+        ax.text(ts[-1], 61.5, "server limit: 60/s", ha="right", va="bottom", fontsize=9, color="#334155")
+        ax.set(xlabel="seconds since the test began", title=title, ylim=(0, 90), xticks=range(0, 18, 2))
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].set_ylabel("tickets sold per second")
+    axes[1].annotate("the line is now longer than\nusers will wait: nothing sells", xy=(8, 2), xytext=(8.3, 22),
+                     fontsize=10, color="#334155", arrowprops=dict(arrowstyle="->", color="#64748b"))
+    fig.suptitle("One server: tickets sold each second (line = mean of 5 runs, band = lowest to highest run)", fontsize=12)
+    fig.tight_layout()
+    save(fig, out / "overload_timeline.png")
+
 rows = []
 for n in NS:
     m, c = cap[n]
